@@ -35,7 +35,7 @@ class TestCalc (unittest.TestCase):
                 self.assertEqual (-1, calc(2.3,965.6))
 
         def test_sample10 (self):
-                self.assertEqual (-1, calc('abc','1.2D'))
+                self.assertEqual (-1, calc('abc','efg'))
 
         def test_sample11 (self):
                 self.assertEqual (-1, calc('',''))
@@ -45,4 +45,7 @@ class TestCalc (unittest.TestCase):
         
         def test_sample13 (self):
                 self.assertEqual (-1, calc('hello',400))
+
+        def test_sample14 (self):
+                self.assertEqual (-1, calc('112.3s','8.4d'))
 
