@@ -3,7 +3,6 @@
 
 name: Python package
 
-
 on:
   push:
     branches: [ master ]
@@ -16,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.7']
+        python-version: ['3.x']
 
     steps:
     - uses: actions/checkout@v2
