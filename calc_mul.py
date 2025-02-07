@@ -5,11 +5,11 @@ import re
 def calc(A,B):
         ai=str(A)
         bi=str(B)
-        p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
+        p = re.compile('\d+')   #バグ2の修正箇所
+        if p.fullmatch(ai) and p.fullmatch(bi): #バグ3とバグ4の修正箇所
                 a=float(ai)
                 b=float(bi)
-                if 0<a and a<b and b<1000:
+                if 0<a and a<1000 and 0<b and b<1000:   #バグ1の修正箇所
                         valid=True
                 else:
                         valid=False
