@@ -1,21 +1,38 @@
-#!/usr/bin/python3
-
 import unittest
 from calc_mul import calc
 
-# Run with testrunner so needs to be in file test_
+class TestCalc(unittest.TestCase):
 
-class TestCalc (unittest.TestCase):
+    # Normal valid inputs
+    def test_valid_cases(self):
+        self.assertEqual(1, calc(1, 1))  # Minimum boundary
+        self.assertEqual(200, calc(10, 20))  # Valid value
+        self.assertEqual(998001, calc(999, 999))  # Maximum boundary
 
-        def test_sample1 (self):
-                self.assertEqual (21, calc(3,7))
+    # Invalid integer inputs (out of range)
+    def test_out_of_range(self):
+        self.assertEqual(-1, calc(0, 100))  # Just before minimum boundary
+        self.assertEqual(-1, calc(1000, 5))  # Just after maximum boundary
+        self.assertEqual(-1, calc(-5, 500))  # Negative number
+        self.assertEqual(-1, calc(500, 1001))  # One value out of range
 
-        def test_sample2 (self):
-                self.assertEqual (-1, calc(0,150))
+    # Invalid non-integer inputs
+    def test_invalid_types(self):
+        self.assertEqual(-1, calc(1.5, 2))  # Float
+        self.assertEqual(-1, calc("10", 5))  # String number
+        self.assertEqual(-1, calc(5, 'y'))  # String character
+        self.assertEqual(-1, calc('a', 'b'))  # Both are strings
+        self.assertEqual(-1, calc(None, 5))  # None as input
+        self.assertEqual(-1, calc(10, None))  # None as second input
+        self.assertEqual(-1, calc([], 5))  # List as input
+        self.assertEqual(-1, calc({}, 10))  # Dictionary as input
 
-        def test_sample3 (self):
-                self.assertEqual (-1, calc('a','b'))
+    # Completely invalid inputs
+    def test_both_invalid(self):
+        self.assertEqual(-1, calc(-1, 'x'))  # One negative, one string
+        self.assertEqual(-1, calc('x', None))  # String and None
+        self.assertEqual(-1, calc(1000, 0.5))  # Out of range and float
 
-        def test_sample4 (self):
-                self.assertEqual (-1, calc(0.1,999))
+if __name__ == "__main__":
+    unittest.main()
 

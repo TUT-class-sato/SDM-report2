@@ -1,34 +1,23 @@
-#!/usr/bin/python3
+#! /usr/bin/python3
 
-import re
-                
-def calc(A,B):
-        ai=str(A)
-        bi=str(B)
-        p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
-                a=float(ai)
-                b=float(bi)
-                if 0<a and a<b and b<1000:
-                        valid=True
-                else:
-                        valid=False
-        else:
-                valid=False
-                
-        if valid:
-                ans=a*b
-                return ans
-        else:
-                return -1
-        
-                
-def main ():
-	matchstring = ''
-	while matchstring != 'end':
-                A = input ('input A: ')
-                B = input ('input B: ')
-                print ('input A * input B = ', calc(A,B))
+def calc(A, B):
+    if not isinstance(A, int) or not isinstance(B, int):
+        return -1
+    ai = int(A)
+    bi = int(B)
+    if 1 <= ai <= 999 and 1 <= bi <= 999:
+        return ai * bi
+    else:
+        return -1
+
+def main():
+    match_string = ''
+    while match_string != 'end':
+        A = input('input A: ')
+        B = input('input B: ')
+        print('input A * input B =', calc(A, B))
+
 
 if __name__ == '__main__':
-	main()
+    main()
+
