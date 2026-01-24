@@ -3,13 +3,15 @@
 import re
                 
 def calc(A,B):
+        if isinstance(A, str) or isinstance(B, str):
+                return -1
         ai=str(A)
         bi=str(B)
-        p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
-                a=float(ai)
-                b=float(bi)
-                if 0<a and a<b and b<1000:
+        p = re.compile(r'^\d+$')
+        if p.match(ai) and p.match(bi):
+                a=int(ai)
+                b=int(bi)
+                if 1<=a<=999 and 1<=b<=999:
                         valid=True
                 else:
                         valid=False
