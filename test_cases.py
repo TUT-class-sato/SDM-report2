@@ -84,7 +84,3 @@ class TestCalc(unittest.TestCase):
     def test_invalid_type_none(self):
         """A is None, should return -1"""
         self.assertEqual(-1, calc(None, 10))
-
-
-if __name__ == '__main__':
-    unittest.main()
