@@ -10,10 +10,11 @@ def calc(A,B):
         bi=str(B)
         # 修正2: 正規表現を ^\d+$ に変更（整数のみ、小数を許容しない）
         p = re.compile(r'^\d+$')
+        # 修正3: orをandに変更（どちらとも整数でしか許容しない）
         if p.match(ai) and p.match(bi):
                 a=int(ai)
                 b=int(bi)
-        # 修正3: 範囲チェックを修正
+        # 修正4: 範囲チェックを修正
                 # 修正前: if 0<a and a<b and b<1000:  （a<b要件は仕様にない）
                 # 修正後: if 1<=a<=999 and 1<=b<=999:  （仕様通りの境界）
                 if 1<=a<=999 and 1<=b<=999:
