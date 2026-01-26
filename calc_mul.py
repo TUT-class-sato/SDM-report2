@@ -3,21 +3,16 @@
 import re
                 
 def calc(A,B):
-        ai=str(A)
-        bi=str(B)
-        p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
-                a=float(ai)
-                b=float(bi)
-                if 0<a and a<b and b<1000:
+        if (isinstance(A, int) and isinstance(B, int)): # 小数、数でないものを除外(C3, C5)
+                if (1<=A and A<=999) and (1<=B and B<=999): # 1以上999以下に絞る(C1, C3, C4)
                         valid=True
                 else:
                         valid=False
         else:
                 valid=False
                 
-        if valid:
-                ans=a*b
+        if valid: # 条件を満たしているとき、
+                ans=A*B
                 return ans
         else:
                 return -1
