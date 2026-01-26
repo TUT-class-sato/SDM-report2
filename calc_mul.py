@@ -4,7 +4,7 @@ import re
                 
 def calc(A,B):
         if isinstance(A, int) and isinstance(B, int):
-                if 0<A<1000 and 0<B<1000:
+                if 1<=A<=999 and 1<=B<=999:
                         ans = A*B
                         return ans
                 else:
