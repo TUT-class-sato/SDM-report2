@@ -1,28 +1,15 @@
 #!/usr/bin/python3
 
-import re
-                
 def calc(A,B):
-        ai=str(A)
-        bi=str(B)
-        p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
-                a=float(ai)
-                b=float(bi)
-                if 0<a and a<b and b<1000:
-                        valid=True
-                else:
-                        valid=False
-        else:
-                valid=False
-                
-        if valid:
-                ans=a*b
-                return ans
-        else:
+        if not (type(A) is int and type(B) is int):
                 return -1
-        
-                
+
+        if not (1 <= A <= 999) or not (1 <= B <= 999):
+                return -1
+
+        return A * B
+
+
 def main ():
 	matchstring = ''
 	while matchstring != 'end':
