@@ -1,34 +1,35 @@
 #!/usr/bin/python3
 
-import re
-                
-def calc(A,B):
-        ai=str(A)
-        bi=str(B)
-        p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
-                a=float(ai)
-                b=float(bi)
-                if 0<a and a<b and b<1000:
-                        valid=True
-                else:
-                        valid=False
-        else:
-                valid=False
-                
-        if valid:
-                ans=a*b
-                return ans
-        else:
-                return -1
-        
-                
-def main ():
-	matchstring = ''
-	while matchstring != 'end':
-                A = input ('input A: ')
-                B = input ('input B: ')
-                print ('input A * input B = ', calc(A,B))
+def calc(A, B):
+    
+
+    if not (isinstance(A, (int)) and isinstance(B, (int))):
+        return -1
+
+
+    try:
+        # （小数・文字列・Noneなどはここで落ちる）
+        a = int(A)
+        b = int(B)
+    except (ValueError, TypeError):
+        return -1
+
+    # 範囲チェック
+    if not (1 <= a <= 999 and 1 <= b <= 999):
+        return -1
+
+    return a * b
+
+
+def main():
+    while True:
+        a_input = input("input A: ").strip()
+        if a_input.lower() == 'end':
+            break
+        b_input = input("input B: ").strip()
+        result = calc(a_input, b_input)
+        print(f"input A * input B = {result}")
+
 
 if __name__ == '__main__':
-	main()
+    main()
