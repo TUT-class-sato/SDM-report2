@@ -3,21 +3,21 @@
 import unittest
 import sys
 
-loader = unittest.TestLoader()
+def main():
+    loader = unittest.TestLoader()
 
+    #Find the test files in the current directory
+    tests = loader.discover('.')
 
-#Find the test files in the current directory
+    #Specify the level of information provided by the test runner
+    testRunner = unittest.runner.TextTestRunner(verbosity=2)
 
-tests = loader.discover('.')
+    results=testRunner.run(tests)
 
-#Specify the level of information provided by the test runner
+    #print( "results: %s" % results )
+    #print( "results.wasSuccessful: %s" % results.wasSuccessful() )
+    if results.wasSuccessful()==False:
+        sys.exit(1)
 
-testRunner = unittest.runner.TextTestRunner(verbosity=2)
-
-results=testRunner.run(tests)
-
-#print( "results: %s" % results )
-#print( "results.wasSuccessful: %s" % results.wasSuccessful() )
-if results.wasSuccessful()==False:
-    sys.exit(1)
-
+if __name__ == '__main__':
+    main()
