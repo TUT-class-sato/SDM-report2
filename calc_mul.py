@@ -5,6 +5,7 @@ import re
 def calc(A,B):
         ai=str(A)
         bi=str(B)
+        
         try: 
                 int(ai)
                 int(bi)
