@@ -19,3 +19,11 @@ class TestCalc (unittest.TestCase):
         def test_sample4 (self):
                 self.assertEqual (-1, calc(0.1,999))
 
+        def test_boundary_min(self):
+                self.assertEqual(5, calc(1, 5))   # 有効
+                self.assertEqual(-1, calc(0, 5))  # 無効
+
+        def test_boundary_max(self):
+                self.assertEqual(999, calc(999, 1))   # 有効
+                self.assertEqual(-1, calc(1000, 1))   # 無効
+
