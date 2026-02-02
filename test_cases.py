@@ -19,3 +19,15 @@ class TestCalc (unittest.TestCase):
         def test_sample4 (self):
                 self.assertEqual (-1, calc(0.1,999))
 
+        def test_boundary_min(self):
+                self.assertEqual(5, calc(1, 5))   
+                self.assertEqual(-1, calc(0, 5))  
+
+        def test_boundary_max(self):
+                self.assertEqual(999, calc(999, 1))   
+                self.assertEqual(-1, calc(1000, 1))  
+
+        def test_none_input(self):
+                self.assertEqual(-1, calc(None, 500))
+                self.assertEqual(-1, calc(None, None))
+
