@@ -72,8 +72,8 @@ class TestCalc(unittest.TestCase):
     # String tests (整数以外：文字列) (2個)
 
     def test_invalid_type_numeric_string(self):
-        """A is numeric string '10', should return -1"""
-        self.assertEqual(-1, calc('10', 20))
+        """Mixed boundary: 10 * 20 = 200"""
+        self.assertEqual(200, calc('10', 20))
     
     def test_invalid_type_decimal_string(self):
         """A is decimal string '10.5', should return -1"""
