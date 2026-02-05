@@ -6,10 +6,12 @@ def calc(A,B):
         ai=str(A)
         bi=str(B)
         p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
+        if type(A)!=int or type(B)!=int: #(14)(15)(16) new
+                valid=False
+        elif p.match(ai) and p.match(bi): #(11)(12) if p.match(ai) or p.match(bi): 
                 a=float(ai)
                 b=float(bi)
-                if 0<a and a<b and b<1000:
+                if 0<a and 0<b and a<1000 and b<1000: #(1)(2)(4) if 0<a and a<b and b<1000:
                         valid=True
                 else:
                         valid=False
