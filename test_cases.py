@@ -28,11 +28,11 @@ class TestCalc (unittest.TestCase):
                 self.assertEqual (998001, calc(999,999))
 
         # 境界値：範囲外（上限）
-        def test_out_of_range (self):
+        def test_out_of_max (self):
                  self.assertEqual (-1, calc(1,1000))
 
         # 境界値：範囲外（下限）
-        def test_out_of_range1 (self):
+        def test_out_of_min (self):
                  self.assertEqual (-1, calc(1,0))
 
         # 境界値：A>Bのとき）
