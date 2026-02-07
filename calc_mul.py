@@ -3,26 +3,21 @@
 import re
                 
 def calc(A,B):
-        ai=str(A)
-        bi=str(B)
-        p = re.compile('\d+(\.\d+)?')
-        if p.match(ai) or p.match(bi):
-                a=float(ai)
-                b=float(bi)
-                if 0<a and a<b and b<1000:
+        if isinstance(A, int) and isinstance(B, int):
+                a=A
+                b=B
+                if 1 <= a and 1<=b and a<=999 and b<=999:
                         valid=True
                 else:
                         valid=False
         else:
                 valid=False
-                
         if valid:
                 ans=a*b
                 return ans
         else:
                 return -1
-        
-                
+
 def main ():
 	matchstring = ''
 	while matchstring != 'end':
